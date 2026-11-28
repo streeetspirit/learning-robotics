@@ -1,7 +1,8 @@
-import { tracks, parts, phases, projects, schedule, resources } from './data.js';
+import { merge, fetchShared, putShared } from './sync.js';
+import { tracks, parts, phases, projects, schedule, resources, initialEntries } from './data.js';
 const $ = (s) => document.querySelector(s);
 const key = 'robotics-workbench-v1';
-const seed = {parts, phases, projects, schedule, entries:[], weekChecks:{}, phase:'1', focus:'All tracks'};
+const seed = {parts, phases, projects, schedule, entries:initialEntries, weekChecks:{}, phase:'1', focus:'All tracks'};
 function read(){try{return JSON.parse(localStorage.getItem(key)) || structuredClone(seed)}catch{return structuredClone(seed)}}
 let state=read(), filter='All tracks', statusFilter='All statuses', sort='Balanced', limit=90;
 const nav = [['home','⌂','Overview'],['path','⌁','Learning path'],['projects','▦','Project backlog'],['inventory','▤','Parts inventory'],['journal','▧','Experiment journal'],['review','◎','Weekly review'],['resources','↗','Resources']];
@@ -14,7 +15,7 @@ const today=()=>dateKey(new Date());
 function weekKey(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dateKey(d)}
 let toastTimer;
 function toast(s){$('#toast').textContent=s;$('#toast').className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').className='',3300)}
-function save(next, message){try{localStorage.setItem(key,JSON.stringify(next));state=next;if(message)toast(message);render();return true}catch{toast('Could not save. Browser storage may be full. Try fewer photos.');return false}}
+function save(next, message){try{localStorage.setItem(key,JSON.stringify(next));state=next;syncStatus();if(message)toast(message+' on this device. Save to GitHub to share.');render();return true}catch{toast('Could not save. Browser storage may be full. Try fewer photos.');return false}}
 function update(list, item){return state[list].some(x=>x.id===item.id)?state[list].map(x=>x.id===item.id?item:x):[...state[list],item]}
 const id=()=>crypto.randomUUID();
 const action=(name,label,ref='',cls='')=>'<button type="button" class="'+cls+'" data-action="'+name+'" data-id="'+esc(ref)+'">'+label+'</button>';
@@ -137,7 +138,7 @@ function validBackup(x){
  typeof x.focus==='string'&&x.weekChecks&&Object.values(x.weekChecks).every(a=>Array.isArray(a)&&a.every(Number.isInteger));
 }
 function backup(){
- modal('Backup & restore','<p class="muted">Projects, progress, and photos are saved in this browser. Export a backup to keep a copy or move your workspace to another device. Restoring replaces the current browser’s workspace.</p><div class="actions">'+action('export','Download backup','','primary')+'</div><form class="section"><label class="field">Restore a backup file<input type="file" accept=".json,application/json" required></label>'+submit('Restore workspace')+'</form>');
+ modal('Backup & restore','<p class="muted">Save to GitHub to share projects, progress and photos across devices. Export a backup to keep a separate copy. Restoring changes this device until you save to GitHub.</p><div class="actions">'+action('export','Download backup','','primary')+'</div><form class="section"><label class="field">Restore a backup file<input type="file" accept=".json,application/json" required></label>'+submit('Restore workspace')+'</form>');
  $('#modal form').onsubmit=async e=>{e.preventDefault();try{const next=JSON.parse(await e.currentTarget.querySelector('input').files[0].text());if(!validBackup(next))throw Error();if(save(next,'Workspace restored'))$('#modal').close()}catch{toast('This file is not a valid Workbench backup.')}};
 }
 function download(){
@@ -158,5 +159,65 @@ document.addEventListener('change',e=>{
  if(t.id==='focus'){save({...state,focus:t.value});$('#focus').focus()}
  if(t.id==='project-status'){const p={...byId(state.projects,t.dataset.id),status:t.value};if(save({...state,projects:update('projects',p)},'Status updated'))projectDetail(p)}
 });
+const baseKey=key+'-shared-base';
+let base=null, token='', syncing=false, syncError='';
+try{base=JSON.parse(localStorage.getItem(baseKey))}catch{}
+function syncStatus(){
+ const dirty=!base||JSON.stringify(state)!==JSON.stringify(base);
+ $('#sync-status').textContent=syncing?'Syncing…':syncError|| (dirty?'Changes on this device':'Shared copy loaded');
+ $('#save-shared').disabled=syncing;
+ $('#connect-github').textContent=token?'GitHub connected':'Connect GitHub';
+}
+function acceptShared(data,shared){
+ // Persist the local copy first so a storage failure never discards edits.
+ localStorage.setItem(key,JSON.stringify(data));
+ localStorage.setItem(baseKey,JSON.stringify(shared));
+ state=data;base=structuredClone(shared);render();
+}
+async function loadShared(replace=false){
+ if(syncing)return;
+ syncing=true;syncError='';syncStatus();
+ const start=structuredClone(state);
+ try{
+  const {data}=await fetchShared(token);if(!validBackup(data))throw Error('The shared workspace is invalid.');
+  let next;
+  if(replace)next=merge(start,state,data);
+  else if(base)next=merge(base,state,data);
+  else {
+   if(localStorage.getItem(key)&&!localStorage.getItem(key+'-before-sync'))localStorage.setItem(key+'-before-sync',JSON.stringify(start));
+   next=merge(start,state,data);
+  }
+  acceptShared(next,data);
+ }catch(e){syncError=e.message}
+ finally{syncing=false;syncStatus()}
+}
+async function saveShared(){
+ if(!token){connectGitHub();return}if(syncing)return;
+ syncing=true;syncError='';syncStatus();
+ try{
+  const remote=await fetchShared(token);if(!validBackup(remote.data))throw Error('The shared workspace is invalid.');
+  if(!base)throw Error('Load the shared copy before saving. Export a backup first to preserve local edits.');
+  const snapshot=structuredClone(state), next=merge(base,snapshot,remote.data);
+  await putShared(next,remote.sha,token);
+  // Preserve edits made while the network request was running.
+  acceptShared(merge(snapshot,state,next),next);toast('Saved to GitHub. Other devices can load these changes.');
+ }catch(e){syncError=e.message}
+ finally{syncing=false;syncStatus()}
+}
+function connectGitHub(){
+ modal('GitHub saving','<p>Save your workspace to <strong>streeetspirit/learning-robotics</strong>. Shared entries and photos are public, like this site.</p><p>Create a fine-grained token for this repository with <strong>Contents: Read and write</strong>. The token stays in this tab’s memory and is never included in backups or repository files.</p><p><a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a GitHub token</a></p><form>'+field('GitHub token','token','','required type="password" autocomplete="off"')+submit('Connect')+'</form><div class="actions section">'+action('load-shared','Load shared copy')+action('legacy-copy','Recover previous browser data')+'</div><p class="muted">Loading the shared copy replaces this device’s edits. Download a backup first if you want to keep them.</p>');
+ $('#modal form').onsubmit=e=>{e.preventDefault();token=new FormData(e.currentTarget).get('token').trim();e.currentTarget.reset();$('#modal').close();syncStatus();toast('Connected for this tab. Use Save to GitHub to share your edits.');};
+}
+$('#connect-github').onclick=connectGitHub;
+$('#save-shared').onclick=saveShared;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-action]')?.dataset.action;
+ if(a==='load-shared'&&confirm('Replace this device’s workspace with the shared copy? Download a backup first to keep your edits.')){$('#modal').close();loadShared(true)}
+ if(a==='legacy-copy'){
+  const old=localStorage.getItem(key+'-before-sync');
+  if(!old){toast('No previous browser data was found.');return}
+  const url=URL.createObjectURL(new Blob([old],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='robotics-before-sync.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+});
 $('#backup').addEventListener('click',backup);
-render();
+render();syncStatus();loadShared();

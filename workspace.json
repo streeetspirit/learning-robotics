@@ -1,0 +1,679 @@
+{
+  "parts": [
+    {
+      "id": "meter",
+      "name": "Multimeter",
+      "category": "Tools",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "uno",
+      "name": "GeauxRobot Uno R3-compatible ATmega328P",
+      "category": "Boards",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "nano",
+      "name": "Elegoo Nano V3.0 classic",
+      "category": "Boards",
+      "quantity": "3",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "duem",
+      "name": "Arduino Duemilanove",
+      "category": "Boards",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "feather",
+      "name": "Adafruit Feather HUZZAH ESP8266",
+      "category": "Boards",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "ethernet",
+      "name": "Arduino Uno Ethernet shield",
+      "category": "Boards",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "lcd",
+      "name": "Nokia 5110 prototype expansion shield",
+      "category": "Displays",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "stepper",
+      "name": "Stepper motor and driver PCB",
+      "category": "Motion",
+      "quantity": "1 set",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "proto",
+      "name": "Prototype board and expansion PCB",
+      "category": "Prototyping",
+      "quantity": "1 each",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "res",
+      "name": "Resistor assortment",
+      "category": "Components",
+      "quantity": "Assorted",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "led",
+      "name": "LED assortment",
+      "category": "Components",
+      "quantity": "Assorted",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "sensor",
+      "name": "Starter-kit sensors",
+      "category": "Components",
+      "quantity": "Models to verify",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "switch",
+      "name": "Switches and buttons",
+      "category": "Components",
+      "quantity": "Assorted",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "buzzer",
+      "name": "Buzzers",
+      "category": "Components",
+      "quantity": "Models to verify",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "wire",
+      "name": "Jumper wires",
+      "category": "Prototyping",
+      "quantity": "Assorted",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "battery",
+      "name": "Battery case",
+      "category": "Power",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "remote",
+      "name": "Remote control",
+      "category": "Components",
+      "quantity": "1",
+      "state": "Owned",
+      "notes": ""
+    },
+    {
+      "id": "bread",
+      "name": "Solderless breadboard",
+      "category": "Prototyping",
+      "quantity": "Verify kit board type",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "usb",
+      "name": "Compatible USB data cable",
+      "category": "Power",
+      "quantity": "Check board connectors",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "cells",
+      "name": "Batteries for holder",
+      "category": "Power",
+      "quantity": "Verify voltage and cell count",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "pot",
+      "name": "10 kΩ potentiometer",
+      "category": "Components",
+      "quantity": "Check kit contents",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "servo",
+      "name": "Micro servo and suitable low-voltage supply",
+      "category": "Motion",
+      "quantity": "1 set",
+      "state": "Needed",
+      "notes": ""
+    },
+    {
+      "id": "card",
+      "name": "Cardboard, brads and tape",
+      "category": "Mechanisms",
+      "quantity": "Assorted",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "cam",
+      "name": "Webcam or built-in laptop camera",
+      "category": "Computer vision",
+      "quantity": "1",
+      "state": "Verify",
+      "notes": ""
+    },
+    {
+      "id": "print",
+      "name": "3D printer access and filament",
+      "category": "Fabrication",
+      "quantity": "One small print",
+      "state": "Needed",
+      "notes": ""
+    },
+    {
+      "id": "stepPower",
+      "name": "Suitable stepper power supply",
+      "category": "Power",
+      "quantity": "Match motor and driver labels",
+      "state": "Verify",
+      "notes": ""
+    }
+  ],
+  "phases": [
+    {
+      "id": "1",
+      "title": "Bench basics",
+      "source": "Make: Electronics, 3rd Edition, SparkFun Electronics Fundamentals",
+      "desc": "Battery circuits, breadboard rows, polarity and the multimeter. Predict what you expect to measure before each experiment. Refresh physics of electricity, Resistance, Ampers, Volts, etc. Parallel vs serial circuit. Power, Watts.",
+      "weeks": [
+        "Continuity check, Multimeter",
+        "LED resistor test",
+        "Use Ohm's law to calculate Ohms for resistor in your circuit",
+        "Learn about Power, and how to not birn your electic parts"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Arduino fundamentals",
+      "source": "Uno R3 and built-in examples",
+      "desc": "Start with the Uno you own. Use GPIO, serial output, PWM and timing. Put your software experience to work after the circuit checks out.",
+      "weeks": [
+        "Blink and serial",
+        "Button input",
+        "PWM and a knob",
+        "Nonblocking timing"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Embedded systems",
+      "source": "Inputs, outputs and state",
+      "desc": "Calibrate an input, separate input from output logic, and use a driver for motion. Verify each module’s model and voltage first.",
+      "weeks": [
+        "Sensor threshold",
+        "Stepper driver",
+        "State machine",
+        "Optional local web status"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Motion & mechanisms",
+      "source": "A mechanism you can hold",
+      "desc": "Prototype motion with cardboard and linkages. Add actuation after you can cycle the mechanism by hand.",
+      "weeks": [
+        "Paper linkage",
+        "Stepper positioning",
+        "Creature gesture",
+        "Film and measure"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Robotics software",
+      "source": "Simulation and perception",
+      "desc": "Use your programming and math background for coordinates, feedback and state. Start in simulation and try local camera input independently.",
+      "weeks": [
+        "Webots setup",
+        "Drive to a target",
+        "Compare control gains",
+        "Camera color tracking"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Fabrication & iteration",
+      "source": "CAD, 3D printing and manufacturing",
+      "desc": "Measure a real part, model a small interface and test fit. Compare a 3D print with a hand-cut prototype and record the tolerance.",
+      "weeks": [
+        "Measure",
+        "Model a bracket",
+        "Print a fit coupon",
+        "Revise and document"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "continuity",
+      "name": "Map a breadboard, Set up simple LED + Battery circuit",
+      "track": "Circuits",
+      "phase": 1,
+      "minutes": 30,
+      "difficulty": 1,
+      "cost": "0–8",
+      "learning": 5,
+      "enjoyment": 3,
+      "portfolio": 2,
+      "finish": "1 Use continuity mode on an unpowered board. Mark three connected pairs and one isolated pair. 2 Get to know your Multimeter 3 create a simple LED circuit, take measurements, use Ohm's Law to practice calculating values",
+      "needs": [
+        "meter",
+        "bread"
+      ],
+      "prereqs": [],
+      "status": "Done"
+    },
+    {
+      "id": "led",
+      "name": "Blow a fuse, learn about power and Watts",
+      "track": "Circuits",
+      "phase": 1,
+      "minutes": 45,
+      "difficulty": 1,
+      "cost": "0–8",
+      "learning": 5,
+      "enjoyment": 4,
+      "portfolio": 2,
+      "finish": "make a circuit with LED and incorrect resistor but with a fuse. Observe it warming up. Let the fuse blow eventually. Learn how too high of an electric current can cause a fire, or burn parts.",
+      "needs": [
+        "meter",
+        "res",
+        "led",
+        "wire",
+        "battery",
+        "bread",
+        "cells"
+      ],
+      "prereqs": [
+        "continuity"
+      ],
+      "status": "Done"
+    },
+    {
+      "id": "blink",
+      "name": "Blink with a serial heartbeat",
+      "track": "Circuits",
+      "phase": 2,
+      "minutes": 35,
+      "difficulty": 1,
+      "cost": "0–6",
+      "learning": 4,
+      "enjoyment": 3,
+      "portfolio": 2,
+      "finish": "Upload Blink to the Uno and show five timestamped transitions in the serial monitor.",
+      "needs": [
+        "uno",
+        "usb"
+      ],
+      "prereqs": [],
+      "status": "Backlog"
+    },
+    {
+      "id": "button",
+      "name": "A button with one clean count",
+      "track": "Circuits",
+      "phase": 2,
+      "minutes": 55,
+      "difficulty": 2,
+      "cost": "0–8",
+      "learning": 5,
+      "enjoyment": 3,
+      "portfolio": 3,
+      "finish": "Use an internal pull-up and debounce in code. Get exactly one count for each of ten presses.",
+      "needs": [
+        "uno",
+        "usb",
+        "bread",
+        "wire",
+        "switch"
+      ],
+      "prereqs": [
+        "blink",
+        "continuity"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "knob",
+      "name": "A knob that dims an LED",
+      "track": "Circuits",
+      "phase": 2,
+      "minutes": 65,
+      "difficulty": 2,
+      "cost": "0–10",
+      "learning": 4,
+      "enjoyment": 4,
+      "portfolio": 3,
+      "finish": "Read a potentiometer, map the range to PWM and note the brightness at three knob positions.",
+      "needs": [
+        "uno",
+        "usb",
+        "bread",
+        "wire",
+        "res",
+        "led",
+        "pot"
+      ],
+      "prereqs": [
+        "led",
+        "blink"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "rhythm",
+      "name": "Two rhythms, one timer",
+      "track": "Kinetic art & music",
+      "phase": 2,
+      "minutes": 60,
+      "difficulty": 2,
+      "cost": "0–8",
+      "learning": 5,
+      "enjoyment": 5,
+      "portfolio": 4,
+      "finish": "Schedule two patterns with millis(). Keep a visual beat running while a correctly rated buzzer plays an independent pattern.",
+      "needs": [
+        "uno",
+        "usb",
+        "bread",
+        "wire",
+        "buzzer",
+        "led",
+        "res"
+      ],
+      "prereqs": [
+        "led",
+        "blink"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "sensor",
+      "name": "Light-triggered desk reminder",
+      "track": "Home automation",
+      "phase": 3,
+      "minutes": 70,
+      "difficulty": 2,
+      "cost": "0–12",
+      "learning": 5,
+      "enjoyment": 4,
+      "portfolio": 4,
+      "finish": "Choose a suitable verified light sensor or source one. Log bright and dark readings, then demonstrate that hysteresis prevents rapid toggling.",
+      "needs": [
+        "uno",
+        "usb",
+        "sensor",
+        "bread",
+        "wire",
+        "led",
+        "res"
+      ],
+      "prereqs": [
+        "knob"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "step",
+      "name": "Stepper returns to zero",
+      "track": "Motion & control",
+      "phase": 3,
+      "minutes": 85,
+      "difficulty": 3,
+      "cost": "0–15",
+      "learning": 5,
+      "enjoyment": 5,
+      "portfolio": 4,
+      "finish": "Identify your motor and driver and check supply requirements. Mark a zero position and repeat a 90° excursion five times, measuring return error.",
+      "needs": [
+        "uno",
+        "usb",
+        "stepper",
+        "stepPower",
+        "wire"
+      ],
+      "prereqs": [
+        "blink"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "wifi",
+      "name": "Local desk-status page",
+      "track": "Home automation",
+      "phase": 3,
+      "minutes": 90,
+      "difficulty": 3,
+      "cost": "0–8",
+      "learning": 4,
+      "enjoyment": 4,
+      "portfolio": 4,
+      "finish": "On the ESP8266, serve a status page on your local network. Verify ten refreshes match the board’s state.",
+      "needs": [
+        "feather",
+        "usb"
+      ],
+      "prereqs": [
+        "blink"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "linkage",
+      "name": "Cardboard four-bar study",
+      "track": "Mechanisms",
+      "phase": 4,
+      "minutes": 50,
+      "difficulty": 1,
+      "cost": "0–8",
+      "learning": 5,
+      "enjoyment": 5,
+      "portfolio": 4,
+      "finish": "Make a hand-cranked linkage. Trace the output point for two pivot locations and photograph both variants.",
+      "needs": [
+        "card"
+      ],
+      "prereqs": [],
+      "status": "Backlog"
+    },
+    {
+      "id": "creature",
+      "name": "A creature that perks up",
+      "track": "Expressive creatures",
+      "phase": 4,
+      "minutes": 90,
+      "difficulty": 3,
+      "cost": "12–30",
+      "learning": 5,
+      "enjoyment": 5,
+      "portfolio": 5,
+      "finish": "Build a single moving ear. Demonstrate idle, perk and settle using one input, bounded motion and a suitable servo supply.",
+      "needs": [
+        "uno",
+        "usb",
+        "servo",
+        "switch",
+        "card",
+        "wire"
+      ],
+      "prereqs": [
+        "button",
+        "linkage"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "orbit",
+      "name": "Stepped kinetic pattern",
+      "track": "Kinetic art & music",
+      "phase": 4,
+      "minutes": 85,
+      "difficulty": 3,
+      "cost": "0–12",
+      "learning": 4,
+      "enjoyment": 5,
+      "portfolio": 5,
+      "finish": "Drive a lightweight paper disc with two timing patterns. Record a 15-second clip of each and describe their visual rhythm.",
+      "needs": [
+        "uno",
+        "usb",
+        "stepper",
+        "stepPower",
+        "wire",
+        "card"
+      ],
+      "prereqs": [
+        "step",
+        "linkage"
+      ],
+      "status": "Backlog"
+    },
+    {
+      "id": "drive",
+      "name": "Simulated drive to a target",
+      "track": "Motion & control",
+      "phase": 5,
+      "minutes": 85,
+      "difficulty": 3,
+      "cost": "0",
+      "learning": 5,
+      "enjoyment": 4,
+      "portfolio": 5,
+      "finish": "In Webots, log distance to a target for two controller gains. Reach within 10 cm in three runs and plot the error.",
+      "needs": [],
+      "prereqs": [],
+      "status": "Backlog"
+    },
+    {
+      "id": "vision",
+      "name": "Track a colored object",
+      "track": "Computer vision & AI",
+      "phase": 5,
+      "minutes": 75,
+      "difficulty": 3,
+      "cost": "0",
+      "learning": 5,
+      "enjoyment": 5,
+      "portfolio": 5,
+      "finish": "Use local OpenCV to overlay a centroid. Record ten trials under two lighting conditions and count successful tracks.",
+      "needs": [
+        "cam"
+      ],
+      "prereqs": [],
+      "status": "Backlog"
+    },
+    {
+      "id": "bracket",
+      "name": "Print a motor-mount fit coupon",
+      "track": "Mechanisms",
+      "phase": 6,
+      "minutes": 95,
+      "difficulty": 3,
+      "cost": "4–20",
+      "learning": 5,
+      "enjoyment": 4,
+      "portfolio": 5,
+      "finish": "Measure the motor interface, design a small test coupon, then compare printed fit against the CAD dimensions and record the next tolerance.",
+      "needs": [
+        "stepper",
+        "print"
+      ],
+      "prereqs": [
+        "step",
+        "linkage"
+      ],
+      "status": "Backlog"
+    }
+  ],
+  "schedule": [
+    {
+      "day": "Monday",
+      "minutes": 30,
+      "task": "Read & predict",
+      "desc": "Pick one idea. Sketch the circuit or mechanism and write a prediction."
+    },
+    {
+      "day": "Wednesday",
+      "minutes": 60,
+      "task": "Build & test",
+      "desc": "Assemble one change at a time. Take a few measurements."
+    },
+    {
+      "day": "Saturday",
+      "minutes": 45,
+      "task": "Repeat & document",
+      "desc": "Retest, take a photo and log what changed your understanding."
+    },
+    {
+      "day": "Sunday",
+      "minutes": 15,
+      "task": "Review & choose",
+      "desc": "Rate the experiment and pick a finish line for the next session."
+    }
+  ],
+  "entries": [
+    {
+      "id": "journal-2026-11-13-fuse",
+      "date": "2026-11-13",
+      "title": "Don’t burn your LEDs!",
+      "project": "led",
+      "notes": "Safety glasses recommended when we are planning on blowing a fuse. Hopefully not gonna explode!",
+      "results": "",
+      "lessons": "Very interesting concepts. Short circuiting a battery is actually a bad idea. Letting too much current (means not enough resistance in the circuit) will generate too much power -> then too much heat -> then damage to electric parts (if not a worse scenario). That's why it's important to use proper power sources with current hungry appliances.  Also, that's why we use fuses in our circuits - to prevent a bad outcome by breaking the circuit continuity when necessary.",
+      "photos": []
+    },
+    {
+      "id": "journal-2026-11-09-breadboard",
+      "date": "2026-11-09",
+      "title": "Multimeter and Breadboad explorations",
+      "project": "continuity",
+      "notes": "I used Make: Electronics book to learn about my multimeter. I have auto ranging one - convenient.\nBreadboard does not work like you’d think until you look up the layout\nMaking circuits using a breadboard is convenient - no need to solder any wires!",
+      "results": "Ah, yes, also figured out how to use Ohm's law. Looking up voltage and amperage for parts - something that should be mentioned more often.",
+      "lessons": "",
+      "photos": []
+    }
+  ],
+  "weekChecks": {},
+  "phase": "1",
+  "focus": "All tracks"
+}
