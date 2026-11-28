@@ -1,5 +1,5 @@
-import { merge, fetchShared, putShared } from './sync.js';
-import { tracks, parts, phases, projects, schedule, resources, initialEntries } from './data.js';
+import { merge, fetchShared, putShared } from './sync.js?v=20261127-sync1';
+import { tracks, parts, phases, projects, schedule, resources, initialEntries } from './data.js?v=20261127-sync1';
 const $ = (s) => document.querySelector(s);
 const key = 'robotics-workbench-v1';
 const seed = {parts, phases, projects, schedule, entries:initialEntries, weekChecks:{}, phase:'1', focus:'All tracks'};
