@@ -1,25 +1,23 @@
 # Robotics Workbench
 
-Static personal workspace hosted on GitHub Pages.
+A read-only public journal of my robotics and electronics learning, hosted on GitHub Pages.
 
-## Save across devices
+## Update the journey
 
-1. Open **Connect GitHub** and follow **Create a GitHub token**.
-2. Create a fine-grained token for `streeetspirit/learning-robotics` only, with repository **Contents: Read and write** permission and an expiration date.
-3. Paste the token into the site. It remains only in the current tab's memory; reconnect after a reload.
-4. Edit normally, then click **Save to GitHub**. Wait for the saved confirmation before switching devices.
+Edit `workspace.json`, commit, and push to `main` using your existing Git/SSH setup. GitHub Pages publishes the updated data with the site. Refresh the website after deployment to see it.
 
-Every new page load reads `workspace.json` from GitHub. No token is needed to read the public workspace. An already-open page can load the shared copy through the connection dialog, or refresh to merge independent changes. All workspace data, including journal photos, is public in this repository and its Git history.
+- `entries`: journal entries (`id`, `date`, `title`, `project`, `notes`, `results`, `lessons`, `photos`). Use a unique ID and a `YYYY-MM-DD` date; `project` links to a project ID or is empty.
+- `projects`: experiment descriptions, requirements, ratings and status.
+- `phases`: learning-path descriptions and weekly milestones.
+- `parts`: inventory.
+- `schedule` and `weekChecks`: weekly rhythm and completed sessions, keyed by the Monday date.
+- `phase` and `focus`: current learning focus.
 
-An SSH key works for pushing source from a computer, but cannot be used directly by a static browser app. No secret should be added to the source or `workspace.json`.
+The website reads only the published `workspace.json`. It does not read or write browser-local journal data, accept credentials, or update GitHub. Existing browser-local data from the former editor is left untouched but does not affect the public site. Browsing filters change only the current view.
 
-Local edits survive failed saves. Independent changes merge; conflicting edits to the same field stop the save. Download a backup before choosing **Load shared copy** and reapply the conflicting edit. Old pre-sync browser data is preserved as a downloadable backup under **Recover previous browser data**. Backup restore is local until **Save to GitHub** is clicked.
+`data.js` supplies track labels and reference resources. All journey content belongs in `workspace.json`.
 
-Photo-heavy workspaces have a conservative size limit for GitHub's inline Contents API. Export a backup and remove photos if the site reports that limit.
-
-## Development
+## Preview
 
 Run `python3 -m http.server 8765` and open http://localhost:8765.
-Run `node --test sync.test.mjs` for merge, Unicode, and API contract tests.
-
-`data.js` supplies offline/default content. `workspace.json` is the shared source of truth after a successful fetch. GitHub Contents API writes use the file SHA to reject concurrent changes. The initial restored content matches the owner's November 27, 2026 screenshots.
+Validate JavaScript with `node --check app.js` and JSON with `python3 -m json.tool workspace.json > /dev/null`.
